@@ -10,7 +10,7 @@ import io
 import traceback
 
 API_BASE_URL = "https://api.siliconflow.cn/v1"
-TARGET_POSITIONS = ["前端开发","后端开发","全栈开发","数据分析师","数据科学家","产品经理","项目经理","UI/UX","U3D数字孪生开发工程师"]
+TARGET_POSITIONS = ["前端开发","后端开发","全栈开发","数据分析师","数据科学家","产品经理","项目经理","UI/UX","U3D数字孪生开发工程师","牙科医生"]
 
 def extract_file_content(uploaded_file):
     """

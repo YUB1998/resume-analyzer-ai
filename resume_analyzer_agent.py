@@ -188,7 +188,24 @@ def main():
     col1,col2 = st.columns([1,1])
     with col1:
         st.markdown("### 上传简历文件或输入简历文本")
-        target_position = st.selectbox("选择目标岗位", TARGET_POSITIONS, help = "选择要应聘的岗位类型")
+        
+        # 目标岗位选择 - 支持预设选项和自定义输入
+        position_option = st.selectbox(
+            "选择目标岗位", 
+            TARGET_POSITIONS + ["自定义岗位"], 
+            help="选择要应聘的岗位类型，或选择'自定义岗位'输入其他职位"
+        )
+        
+        if position_option == "自定义岗位":
+            target_position = st.text_input(
+                "请输入目标岗位名称", 
+                placeholder="例如：AI工程师、区块链开发工程师等",
+                help="请输入您要应聘的具体岗位名称"
+            )
+            if not target_position:
+                st.warning("请输入目标岗位名称")
+        else:
+            target_position = position_option
 
         uploaded_file = st.file_uploader("上传简历文件", type=["txt", "pdf", "docx"],help = "支持txt、pdf、docx格式的文件")
 
@@ -196,7 +213,11 @@ def main():
         resume_text = st.text_area("输入简历内容", height=200, help = "请输入您的简历内容")
 
         if st.button("分析简历", type="primary", use_container_width=True):
-            handle_analyze_click(uploaded_file, resume_text, target_position, api_key)
+            # 检查自定义岗位是否已输入
+            if position_option == "自定义岗位" and (not target_position or not target_position.strip()):
+                st.warning("请先输入目标岗位名称")
+            else:
+                handle_analyze_click(uploaded_file, resume_text, target_position, api_key)
     with col2:
         st.markdown("### 分析结果")
         if st.session_state.get('analysis_result'):

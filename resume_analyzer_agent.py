@@ -185,22 +185,41 @@ def main():
         # 微信二维码弹窗
         if st.button("📱 微信联系", help="点击查看微信二维码"):
             with st.expander("微信二维码", expanded=True):
-                # 居中显示二维码
-                col_qr1, col_qr2, col_qr3 = st.columns([1, 3, 1])
-                with col_qr2:
-                     try:
-                         # 尝试显示二维码图片，使用新的参数名
-                         st.image("微信二维码.jpg", use_container_width=True, caption="扫描二维码添加微信")
-                         # 显示微信号作为备用联系方式
-                         st.markdown("💬 **微信号：Q154634423**")
-                     except:
-                         # 如果图片不存在，显示文字提示
-                         st.info("请扫描以下微信二维码添加联系：")
-                         st.code("微信号: Q154634423", language="text")
-                st.markdown("**使用说明：**")
-                st.markdown("- 使用微信扫描上方二维码")
-                st.markdown("- 或搜索微信号添加好友")
-                st.markdown("- 备注：简历分析咨询")
+                try:
+                    # 尝试显示二维码图片，调整为180px宽度以确保完整显示
+                    st.image("微信二维码.jpg", width=180, caption="扫描二维码添加微信")
+                    
+                    # 居中显示微信号
+                    st.markdown(
+                        "<div style='text-align: center; font-size: 18px; font-weight: bold; margin: 10px 0;'>"
+                        "💬 微信号：Q154634423"
+                        "</div>", 
+                        unsafe_allow_html=True
+                    )
+                except:
+                    # 如果图片不存在，显示文字提示
+                    st.info("请扫描以下微信二维码添加联系：")
+                    st.markdown(
+                        "<div style='text-align: center; font-size: 18px; font-weight: bold; margin: 10px 0;'>"
+                        "💬 微信号：Q154634423"
+                        "</div>", 
+                        unsafe_allow_html=True
+                    )
+                
+                # 使用HTML确保使用说明完整显示
+                st.markdown(
+                    """
+                    <div style='margin-top: 15px;'>
+                        <strong>使用说明：</strong>
+                        <ul>
+                            <li>使用微信扫描上方二维码</li>
+                            <li>或搜索微信号添加好友</li>
+                            <li>备注：简历分析咨询</li>
+                        </ul>
+                    </div>
+                    """, 
+                    unsafe_allow_html=True
+                )
     
     st.title("简历分析智能体")
     st.markdown("请上传您的简历文件或输入简历文本，然后选择目标岗位进行分析。")
